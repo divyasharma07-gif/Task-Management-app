@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <style>
+        .completed { color: green; font-weight: bold; }
+        .pending { color: red; font-weight: bold; }
+        a { margin-right: 10px; text-decoration: none; }
+        form { margin-top: 10px; margin-bottom: 20px; }
+        ul { list-style-type: none; padding-left: 0; }
+        li { margin-bottom: 8px; }
+        a.selected { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>Task Management App</h2>
+
+<!-- Filter Buttons -->
+<div>
+    <a href="/" class="{% if selected=='All' %}selected{% endif %}">Show All</a>
+    <a href="/Pending" class="{% if selected=='Pending' %}selected{% endif %}">Show Pending</a>
+    <a href="/Completed" class="{% if selected=='Completed' %}selected{% endif %}">Show Completed</a>
+</div>
+
+<!-- Add Task Form -->
+<form action="/add" method="POST">
+    <input type="text" name="title" placeholder="Enter task" required>
+    <button type="submit">Add Task</button>
+</form>
+
+<!-- Task List -->
+<ul>
+    {% for task in tasks %}
+    <li>
+        <span class="{% if task[2]=='Completed' %}completed{% else %}pending{% endif %}">
+            {{ task[1] }} - {{ task[2] }}
+        </span>
+        {% if task[2] != 'Completed' %}
+        <a href="/complete/{{ task[0] }}">Complete</a>
+        {% endif %}
+        <a href="/edit/{{ task[0] }}">Edit</a>
+        <a href="/delete/{{ task[0] }}">Delete</a>
+    </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
